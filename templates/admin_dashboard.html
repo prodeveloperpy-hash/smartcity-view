@@ -1,0 +1,33 @@
+{% extends "admin_base.html" %}
+{% block title %}Admin | Smart City View{% endblock %}
+{% block portal %}
+<p class="kicker">Administrator</p>
+<h1>Colony desk</h1>
+<p>Signed in as {{ session.name }}.</p>
+<div class="stat-grid">
+  <article><b>{{ stats.plots }}</b>Residential plots</article>
+  <article><b>{{ stats.shops }}</b>Shops</article>
+  <article><b>{{ stats.available }}</b>Available</article>
+  <article><b>{{ stats.registered }}</b>Registered</article>
+  <article><b>{{ stats.for_sale }}</b>For sale</article>
+  <article><b>{{ stats.members }}</b>Active members</article>
+</div>
+<h2 style="font-size:28px;margin:10px 0">Recent transfers</h2>
+{% if transfers %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>Date</th><th>Property</th><th>From</th><th>To</th></tr>
+      {% for t in transfers %}
+        <tr>
+          <td>{{ t.transfer_date }}</td>
+          <td>{{ t.property_number }}</td>
+          <td>{{ t.previous_name or "—" }}</td>
+          <td>{{ t.new_name }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  </div>
+{% else %}
+  <div class="empty">No transfer has been recorded yet. Plot A-01 is the sample allotment.</div>
+{% endif %}
+{% endblock %}

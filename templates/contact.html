@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Contact | Smart City View{% endblock %}
+{% block content %}
+<section class="page-hero" style="background-image:url('{{ url_for('static', filename='img/street.jpg') }}')">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>Colony desk, Layyah.</h1>
+    <p>Ask the administrator about a plot, a shop, or a member login.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="contact-grid">
+    <div class="panel">
+      <h3>Office</h3>
+      <p>Department of BS Information Technology<br>Govt. Graduate College Layyah</p>
+      <p><strong style="color:#0c2f6b">0606-410123</strong><br>Weekdays, college hours</p>
+      <p>Member passwords are not sent from this page. The administrator creates each member account at allotment.</p>
+    </div>
+    <form class="panel stack" action="{{ url_for('contact') }}" method="get">
+      <h3>Write to the desk</h3>
+      <label>Name<input name="name" placeholder="Your name"></label>
+      <label>Phone<input name="phone" placeholder="03xx"></label>
+      <label class="full">Message<textarea name="message" placeholder="Plot number or question"></textarea></label>
+      <button class="btn btn-navy" type="submit">Send note</button>
+      <p class="note">This form is a front for the demonstration. It does not email or store a message yet.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

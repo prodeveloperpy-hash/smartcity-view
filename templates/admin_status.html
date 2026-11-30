@@ -1,0 +1,24 @@
+{% extends "admin_base.html" %}
+{% block title %}Status | Smart City View{% endblock %}
+{% block portal %}
+<p class="kicker">Sale status</p>
+<h1>Update a property</h1>
+<p>Available, Registered, or For Sale. A plot with an owner cannot be marked Available.</p>
+<form class="panel stack" method="post" style="margin-top:16px;max-width:560px">
+  <label>Property
+    <select name="property_id" required>
+      {% for p in properties %}
+        <option value="{{ p.id }}">{{ p.property_number }} · {{ p.sale_status }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>New status
+    <select name="sale_status">
+      <option>Available</option>
+      <option>Registered</option>
+      <option>For Sale</option>
+    </select>
+  </label>
+  <button class="btn btn-navy" type="submit">Update status</button>
+</form>
+{% endblock %}

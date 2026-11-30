@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Properties | Smart City View{% endblock %}
+{% block content %}
+<section class="page-hero" style="background-image:url('{{ url_for('static', filename='img/home.jpg') }}')">
+  <div class="wrap">
+    <p class="eyebrow">Properties</p>
+    <h1>{% if property_type %}{{ property_type }}{% else %}Colony inventory{% endif %}</h1>
+    <p>Number, block, size, price and sale status. Private buyer records are not on this page.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:28px">
+  <div class="wrap" style="width:min(1180px,100%)">
+    <div class="filters">
+      <a href="{{ url_for('properties') }}" class="{% if not property_type and not status %}active{% endif %}">All</a>
+      <a href="{{ url_for('properties', type='Residential') }}" class="{% if property_type == 'Residential' and not status %}active{% endif %}">Residential</a>
+      <a href="{{ url_for('properties', type='Commercial') }}" class="{% if property_type == 'Commercial' and not status %}active{% endif %}">Commercial</a>
+      <a href="{{ url_for('properties', type=property_type, status='Available') }}" class="{% if status == 'Available' %}active{% endif %}">Available</a>
+      <a href="{{ url_for('properties', type=property_type, status='Registered') }}" class="{% if status == 'Registered' %}active{% endif %}">Registered</a>
+      <a href="{{ url_for('properties', type=property_type, status='For Sale') }}" class="{% if status == 'For Sale' %}active{% endif %}">For Sale</a>
+      <a href="{{ url_for('properties', type=property_type, status='Installment') }}" class="{% if status == 'Installment' %}active{% endif %}">Installments</a>
+      <form class="search" method="get" action="{{ url_for('properties') }}">
+        {% if property_type %}<input type="hidden" name="type" value="{{ property_type }}">{% endif %}
+        <input name="q" value="{{ query }}" placeholder="Plot number, e.g. A-01">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    {% if properties %}
+      <div class="prop-grid">
+        {% for p in properties %}
+          <article class="prop-card">
+            <div class="shot">
+              <img src="{{ url_for('static', filename='img/shop.jpg' if p.property_type == 'Commercial' else 'img/home.jpg') }}" alt="">
+              <span class="pill {{ 'registered' if p.sale_status == 'Registered' else 'for-sale' if p.sale_status == 'For Sale' else '' }}">{{ p.sale_status }}</span>
+            </div>
+            <div class="body">
+              <h3>{{ p.property_number }}</h3>
+              <div class="meta">
+                <span>{{ p.location }}</span>
+                <span>{{ p.size }}</span>
+              </div>
+              <p class="price">{{ p.price|pkr }}</p>
+              {% if p.payment_type == 'Installment' %}
+                <p class="meta">Installment plan{% if p.duration_years %} · {{ p.duration_years }} years{% endif %}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">No property matches this view.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

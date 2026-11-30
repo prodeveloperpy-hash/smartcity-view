@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body_class %}is-portal{% endblock %}
+{% block rail %}{% endblock %}
+{% block content %}
+<div class="portal">
+  <aside class="side">
+    <a href="{{ url_for('admin_home') }}" class="{% if request.path == '/admin' %}active{% endif %}">Dashboard</a>
+    <a href="{{ url_for('admin_allot') }}" class="{% if request.path == '/admin/allot' %}active{% endif %}">Allot plot</a>
+    <a href="{{ url_for('admin_inventory') }}" class="{% if request.path == '/admin/inventory' %}active{% endif %}">Inventory</a>
+    <a href="{{ url_for('admin_status') }}" class="{% if request.path == '/admin/status' %}active{% endif %}">Sale status</a>
+    <a href="{{ url_for('admin_transfer') }}" class="{% if request.path == '/admin/transfer' %}active{% endif %}">Transfer</a>
+    <a href="{{ url_for('logout') }}">Sign out</a>
+  </aside>
+  <div class="portal-main">
+    {% block portal %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My property | Smart City View{% endblock %}
+{% block body_class %}is-portal{% endblock %}
+{% block rail %}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap" style="width:min(980px,100%)">
+    <p class="kicker">Member</p>
+    <h1 style="font-size:48px">{{ member.name }}</h1>
+    <p>This page shows only the property linked to your login. <a href="{{ url_for('logout') }}">Sign out</a></p>
+    {% if record %}
+      <article class="record">
+        <img src="{{ url_for('static', filename='img/shop.jpg' if record.property_type == 'Commercial' else 'img/home.jpg') }}" alt="">
+        <div>
+          <p class="kicker">{{ record.sale_status }}</p>
+          <h2 style="font-size:42px">{{ record.property_number }}</h2>
+          <div class="facts">
+            <p><span>Type</span><b>{{ record.property_type }}</b></p>
+            <p><span>Size</span><b>{{ record.size }}</b></p>
+            <p><span>Location</span><b>{{ record.location }}</b></p>
+            <p><span>Total price</span><b>{{ record.price|pkr }}</b></p>
+            <p><span>Advance paid</span><b>{{ (record.advance_paid or 0)|pkr }}</b></p>
+            <p><span>Remaining</span><b>{{ (record.remaining_amount or 0)|pkr }}</b></p>
+            {% if record.payment_type == 'Installment' %}
+              <p><span>Installment</span><b>{{ record.installment_amount|pkr }}</b></p>
+              <p><span>Duration</span><b>{{ record.duration_years }} years</b></p>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% else %}
+      <div class="empty">No property is linked to this account.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

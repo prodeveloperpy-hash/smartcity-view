@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Smart City View{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230c2f6b'/%3E%3Cpath d='M10 42h44M16 42V30h8v12M28 42V22h10v20M42 42V26h8v16' stroke='%233ddc97' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="header">
+    <a class="brand" href="{{ url_for('home') }}">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="31" fill="#0c2f6b"/>
+        <path d="M8 44h48" stroke="#3ddc97" stroke-width="2"/>
+        <path d="M14 44V31l6-4 6 4v13M30 44V24l8-6 8 6v20" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="46" cy="18" r="4" fill="#1faa63"/>
+      </svg>
+      <span class="brand-text">
+        <strong>SMART CITY VIEW</strong>
+        <small>Colony Living</small>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="main-nav" id="main-nav">
+      <a href="{{ url_for('home') }}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+      <a href="{{ url_for('about') }}" class="{% if request.path == '/about' %}active{% endif %}">About Us</a>
+      <a href="{{ url_for('colony_map') }}" class="{% if request.path == '/map' %}active{% endif %}">Master Plan</a>
+      <a href="{{ url_for('properties', type='Residential') }}" class="{% if request.args.get('type') == 'Residential' %}active{% endif %}">Residential</a>
+      <a href="{{ url_for('properties', type='Commercial') }}" class="{% if request.args.get('type') == 'Commercial' %}active{% endif %}">Commercial</a>
+      <a href="{{ url_for('contact') }}" class="{% if request.path == '/contact' %}active{% endif %}">Contact</a>
+      <a href="{{ url_for('login', role='member') }}">Member</a>
+      <a href="{{ url_for('login', role='admin') }}">Admin</a>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for message in messages %}
+          <p class="flash">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>SMART CITY VIEW</h3>
+        <p>A planned colony of 50 residential plots, 10 commercial shops, a mosque and a park. Records for buyers, allotments and installments stay with the colony administrator.</p>
+      </div>
+      <div>
+        <h3>EXPLORE</h3>
+        <ul>
+          <li><a href="{{ url_for('colony_map') }}">Master Plan</a></li>
+          <li><a href="{{ url_for('properties', type='Residential') }}">Residential Plots</a></li>
+          <li><a href="{{ url_for('properties', type='Commercial') }}">Commercial Shops</a></li>
+          <li><a href="{{ url_for('login', role='member') }}">Member Portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>VISIT</h3>
+        <p>Department of BS Information Technology<br>Govt. Graduate College Layyah<br>Office: 0606-410123</p>
+      </div>
+    </div>
+    <div class="legal">
+      <span>2026 Smart City View · Student project demonstration</span>
+      <span>Photography: Unsplash. The plan is illustrative, not a surveyed land map.</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

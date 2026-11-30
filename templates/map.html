@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Master Plan | Smart City View{% endblock %}
+{% block content %}
+<section class="page-hero" style="background-image:url('{{ url_for('static', filename='img/park.jpg') }}')">
+  <div class="wrap">
+    <p class="eyebrow">Master plan</p>
+    <h1>The colony, as drawn.</h1>
+    <p>Shops on the boulevard. Blocks A to E behind it. Mosque and park inside the grounds.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap" style="width:min(1180px,100%)">
+    <div class="siteplan" aria-label="Fixed colony layout">
+      <div class="shops">
+        {% for n in range(1, 11) %}
+          <a class="plot" href="{{ url_for('properties', q='S-%02d'|format(n)) }}">S-{{ '%02d'|format(n) }}</a>
+        {% endfor %}
+      </div>
+      <div class="boulevard">Main Boulevard</div>
+      <div class="block-row">
+        {% for block in "ABCDE" %}
+          <div class="block-card">
+            <h3>Block {{ block }}</h3>
+            <div class="block-plots">
+              {% for n in range(1, 11) %}
+                <a class="plot" href="{{ url_for('properties', q=block ~ '-%02d'|format(n)) }}">{{ block }}-{{ '%02d'|format(n) }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="facilities">
+        <div class="facility mosque">Mosque<small>Shared facility · not for sale</small></div>
+        <div class="facility park">Park<small>Open ground on the plan</small></div>
+      </div>
+    </div>
+    <p class="note">This drawing stays the same after a sale or transfer. Ownership and installments are kept in the property records, not painted onto the map.</p>
+  </div>
+</section>
+{% endblock %}

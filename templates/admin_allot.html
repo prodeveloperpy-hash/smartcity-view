@@ -1,0 +1,44 @@
+{% extends "admin_base.html" %}
+{% block title %}Allot | Smart City View{% endblock %}
+{% block portal %}
+<p class="kicker">Register buyer</p>
+<h1>Allot a plot or shop</h1>
+<p>Only open properties from the fixed inventory can be selected. The member account is created here.</p>
+<form class="panel form-grid" method="post" style="margin-top:16px">
+  <label>Buyer name<input name="name" value="{{ form.get('name', '') }}" required></label>
+  <label>Father name<input name="father_name" value="{{ form.get('father_name', '') }}" required></label>
+  <label>CNIC<input name="cnic" placeholder="32203-1234567-1" value="{{ form.get('cnic', '') }}" required></label>
+  <label>Phone<input name="phone" value="{{ form.get('phone', '') }}" required></label>
+  <label class="full">Email<input name="email" type="email" value="{{ form.get('email', '') }}"></label>
+  <label>Member username<input name="username" value="{{ form.get('username', '') }}" required></label>
+  <label>Password<input name="password" type="password" required></label>
+  <label class="full">Property
+    <select name="property_id" id="property_id" required>
+      <option value="">Select an open property</option>
+      {% for p in properties %}
+        <option value="{{ p.id }}" data-price="{{ p.price }}" {% if form.get('property_id')|string == p.id|string %}selected{% endif %}>
+          {{ p.property_number }} · {{ p.location }} · {{ p.size }} · {{ p.price|pkr }}
+        </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Price<input id="price" readonly></label>
+  <label>Payment
+    <select name="payment_type" id="payment_type">
+      <option value="Full" {% if form.get('payment_type') == 'Full' %}selected{% endif %}>Full payment</option>
+      <option value="Installment" {% if form.get('payment_type', 'Installment') == 'Installment' %}selected{% endif %}>Installments</option>
+    </select>
+  </label>
+  <label class="installment-only">Advance paid<input name="advance_paid" id="advance_paid" type="number" min="0" value="{{ form.get('advance_paid', '') }}"></label>
+  <label class="installment-only">Installment amount<input name="installment_amount" type="number" min="1" value="{{ form.get('installment_amount', '') }}"></label>
+  <label class="installment-only">Duration (years)<input name="duration_years" type="number" min="1" value="{{ form.get('duration_years', '') }}"></label>
+  <label class="installment-only">Remaining<input id="remaining" readonly></label>
+  <label class="installment-only">Agreement
+    <select name="agreement_status">
+      <option>Active</option>
+      <option>Pending</option>
+    </select>
+  </label>
+  <div class="full"><button class="btn btn-navy" type="submit">Save allotment</button></div>
+</form>
+{% endblock %}

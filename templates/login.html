@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Sign in | Smart City View{% endblock %}
+{% block body_class %}is-portal{% endblock %}
+{% block rail %}{% endblock %}
+{% block content %}
+<section class="login-shell">
+  <div class="login-visual">
+    <div>
+      <p class="eyebrow">Member portal</p>
+      <h1>Your plot. Your payments. Nothing else.</h1>
+      <p>The administrator signs in to allot, transfer and update status. A member sees only the property linked to that login.</p>
+    </div>
+  </div>
+  <div class="login-box">
+    <div class="role-switch">
+      <a href="{{ url_for('login', role='member') }}" class="{% if role == 'member' %}active{% endif %}">Member</a>
+      <a href="{{ url_for('login', role='admin') }}" class="{% if role == 'admin' %}active{% endif %}">Administrator</a>
+    </div>
+    <h2 style="font-size:40px;margin-bottom:8px">{% if role == 'admin' %}Admin sign in{% else %}Member sign in{% endif %}</h2>
+    <div class="demo">
+      {% if role == 'admin' %}
+        Demonstration desk: <b>admin</b> / <b>admin123</b>
+      {% else %}
+        Sample member: <b>ahmad</b> / <b>member123</b> · Plot A-01
+      {% endif %}
+    </div>
+    <form class="stack" method="post">
+      <input type="hidden" name="role" value="{{ role }}">
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-navy" type="submit">Sign in</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

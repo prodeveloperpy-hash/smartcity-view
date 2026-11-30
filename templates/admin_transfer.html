@@ -1,0 +1,37 @@
+{% extends "admin_base.html" %}
+{% block title %}Transfer | Smart City View{% endblock %}
+{% block portal %}
+<p class="kicker">Resale</p>
+<h1>Transfer a registered property</h1>
+<p>The new buyer gets a login. The previous member account is deactivated.</p>
+<form class="panel form-grid" method="post" style="margin-top:16px">
+  <label class="full">Property
+    <select name="property_id" id="property_id" required>
+      <option value="">Select</option>
+      {% for p in properties %}
+        <option value="{{ p.id }}" data-price="{{ p.price }}">{{ p.property_number }} · {{ p.owner_name }} · {{ p.sale_status }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>New buyer<input name="name" required></label>
+  <label>Father name<input name="father_name" required></label>
+  <label>CNIC<input name="cnic" placeholder="32203-1234567-1" required></label>
+  <label>Phone<input name="phone" required></label>
+  <label>Email<input name="email" type="email"></label>
+  <label>New username<input name="username" required></label>
+  <label>Password<input name="password" type="password" required></label>
+  <label>Price<input id="price" readonly></label>
+  <label>Payment
+    <select name="payment_type" id="payment_type">
+      <option value="Full">Full payment</option>
+      <option value="Installment" selected>Installments</option>
+    </select>
+  </label>
+  <label class="installment-only">Advance<input name="advance_paid" id="advance_paid" type="number" min="0"></label>
+  <label class="installment-only">Installment<input name="installment_amount" type="number" min="1"></label>
+  <label class="installment-only">Years<input name="duration_years" type="number" min="1"></label>
+  <label class="installment-only">Remaining<input id="remaining" readonly></label>
+  <label class="full">Note<textarea name="notes" placeholder="Transfer note"></textarea></label>
+  <div class="full"><button class="btn btn-navy" type="submit">Confirm transfer</button></div>
+</form>
+{% endblock %}

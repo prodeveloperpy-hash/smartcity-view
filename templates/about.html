@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}About Us | Smart City View{% endblock %}
+{% block content %}
+<section class="page-hero" style="background-image:url('{{ url_for('static', filename='img/street.jpg') }}')">
+  <div class="wrap">
+    <p class="eyebrow">About us</p>
+    <h1>One colony. One set of records.</h1>
+    <p>Residential plots, commercial shops, and the people they belong to.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="about-grid">
+    <div>
+      <p class="kicker">The layout</p>
+      <h2 style="font-size:48px">Five blocks, a front of shops, a mosque and a park.</h2>
+      <p>Smart City View is a fixed colony plan: 50 residential plots, ten in each block from A to E, and 10 commercial shops on the boulevard. Visitors can walk the map and browse what is public. The administrator keeps buyer files, allotments, transfers and installment figures. A member signs in and sees only their own property.</p>
+      <p>The map is a picture of the plan. It does not repaint itself when a plot is registered or resold.</p>
+    </div>
+    <div class="panel">
+      <h3>In the colony</h3>
+      <ul>
+        <li>{{ stats.plots }} residential plots</li>
+        <li>{{ stats.shops }} commercial shops</li>
+        <li>{{ stats.available }} currently open</li>
+        <li>{{ stats.registered }} registered</li>
+        <li>One colony administrator</li>
+        <li>Member accounts created by the administrator</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cards-3" style="margin-top:28px">
+    <a class="photo-card" href="{{ url_for('properties', type='Residential') }}">
+      <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="">
+      <span><em>ABOUT US</em><strong>Residential Plots</strong></span>
+    </a>
+    <a class="photo-card" href="{{ url_for('properties', type='Commercial') }}">
+      <img src="{{ url_for('static', filename='img/shop.jpg') }}" alt="">
+      <span><em>ABOUT US</em><strong>Commercial Area</strong></span>
+    </a>
+    <a class="photo-card" href="{{ url_for('colony_map') }}">
+      <img src="{{ url_for('static', filename='img/park.jpg') }}" alt="">
+      <span><em>SHARED</em><strong>Mosque &amp; Park</strong></span>
+    </a>
+  </div>
+</section>
+{% endblock %}

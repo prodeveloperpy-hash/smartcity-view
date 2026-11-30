@@ -14,7 +14,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from db import connect, init_db, public_properties, stats
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 app.secret_key = "smart-city-view-demo-key"
 
 CNIC_RE = re.compile(r"^\d{5}-\d{7}-\d$")

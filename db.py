@@ -1,9 +1,13 @@
+import os
 import sqlite3
 from pathlib import Path
 
 from werkzeug.security import generate_password_hash
 
-DB_PATH = Path(__file__).resolve().parent / "smartcity.db"
+if os.environ.get("VERCEL"):
+    DB_PATH = Path("/tmp/smartcity.db")
+else:
+    DB_PATH = Path(__file__).resolve().parent / "smartcity.db"
 
 
 def connect():

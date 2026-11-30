@@ -41,6 +41,31 @@ if (typed) {
   }
 }
 
+const tiltNodes = document.querySelectorAll(".card3d, .shot-card, .photo-card, .prop-card, .siteplan");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (tiltNodes.length && !reducedMotion && window.innerWidth > 980) {
+  const tilt = () => {
+    const view = window.innerHeight;
+    tiltNodes.forEach((node) => {
+      const box = node.getBoundingClientRect();
+      if (box.bottom < -40 || box.top > view + 40) return;
+      const progress = (box.top + box.height / 2) / view;
+      const angle = Math.max(-14, Math.min(14, (progress - 0.45) * 26));
+      node.style.setProperty("--rx", angle.toFixed(2) + "deg");
+      const photo = node.querySelector("img");
+      if (photo) {
+        const shift = Math.max(-18, Math.min(18, (progress - 0.5) * -28));
+        photo.style.setProperty("--shift", shift.toFixed(1) + "px");
+      }
+    });
+  };
+  window.addEventListener("scroll", tilt, { passive: true });
+  window.addEventListener("resize", tilt);
+  tilt();
+} else {
+  tiltNodes.forEach((node) => node.style.setProperty("--rx", "0deg"));
+}
+
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".main-nav");
 if (toggle && nav) {

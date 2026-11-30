@@ -20,144 +20,102 @@
   </div>
 </section>
 
-<section class="plain">
-  <p class="kicker">About</p>
-  <h2>One colony. Simple records.</h2>
-  <p class="plain-lead">The layout is fixed: 50 residential plots, 10 shops, a mosque and a park. The map stays the same. Buyer and payment records stay with the administrator.</p>
-  <div class="plain-grid">
-    <article class="glass rise">
-      <b>{{ stats.plots }}</b>
-      <span>Residential plots</span>
-      <p>Blocks A to E. Ten plots in each block.</p>
-      <a href="{{ url_for('properties', type='Residential') }}">View plots</a>
-    </article>
-    <article class="glass rise">
-      <b>{{ stats.shops }}</b>
-      <span>Commercial shops</span>
-      <p>The shop row on the front boulevard.</p>
-      <a href="{{ url_for('properties', type='Commercial') }}">View shops</a>
-    </article>
-    <article class="glass rise">
-      <b>2</b>
-      <span>Mosque and park</span>
-      <p>On the plan only. They are not for sale.</p>
-      <a href="{{ url_for('colony_map') }}">Open master plan</a>
-    </article>
-    <article class="glass rise">
-      <b>{{ stats.available }}</b>
-      <span>Open right now</span>
-      <p>Public lists never show CNIC, phone or passwords.</p>
-      <a href="{{ url_for('about') }}">About us</a>
-    </article>
-  </div>
-</section>
-
-<section class="band">
-  <div class="plain">
-    <p class="kicker">Properties</p>
-    <h2>Look up a plot or a shop.</h2>
-    <p class="plain-lead">Four public lists. Pick one.</p>
-    <div class="status-links">
-      <a class="glass rise" href="{{ url_for('properties', status='Available') }}">
-        <strong>Available</strong>
-        <small>Still open in the fixed inventory.</small>
-      </a>
-      <a class="glass rise" href="{{ url_for('properties', status='Registered') }}">
-        <strong>Registered</strong>
-        <small>Allotted to a buyer.</small>
-      </a>
-      <a class="glass rise" href="{{ url_for('properties', status='For Sale') }}">
-        <strong>For sale</strong>
-        <small>Marked for resale by the admin.</small>
-      </a>
-      <a class="glass rise" href="{{ url_for('properties', status='Installment') }}">
-        <strong>Installments</strong>
-        <small>Payment is in parts, not one full amount.</small>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="plain">
-  <p class="kicker">How it works</p>
-  <h2>Three people. Three doors.</h2>
-  <div class="steps">
-    <article class="glass rise">
-      <em>Visitor</em>
-      <h3>No login</h3>
-      <p>See the home page, the map, and the public property lists.</p>
-      <p style="margin-top:12px"><a href="{{ url_for('colony_map') }}">Explore colony</a></p>
-    </article>
-    <article class="glass rise">
-      <em>Administrator</em>
-      <h3>One account</h3>
-      <p>Register a buyer, allot an open plot or shop, record full payment or installments, transfer ownership, and update sale status.</p>
-      <p style="margin-top:12px"><a href="{{ url_for('login', role='admin') }}">Admin sign in</a></p>
-    </article>
-    <article class="glass rise">
-      <em>Member</em>
-      <h3>Own record only</h3>
-      <p>The admin creates the username. After sign in, the member sees their property, price, advance and remaining amount.</p>
-      <p style="margin-top:12px"><a href="{{ url_for('login', role='member') }}">Member sign in</a></p>
-    </article>
-  </div>
-</section>
-
-<section class="band">
-  <div class="plain">
-    <p class="kicker">Admin desk</p>
-    <h2>What gets written down.</h2>
-    <div class="steps">
-      <article class="glass rise">
-        <em>Allot</em>
-        <h3>Buyer and property</h3>
-        <p>Name, father name, CNIC, phone, email, then one available plot or shop. A new member login is created here. People cannot register themselves.</p>
-      </article>
-      <article class="glass rise">
-        <em>Payment</em>
-        <h3>Full or installments</h3>
-        <p>Full payment clears the price. Installments keep the advance, each installment, the remaining amount, the years, and the agreement status.</p>
-      </article>
-      <article class="glass rise">
-        <em>Transfer</em>
-        <h3>Resale</h3>
-        <p>Admin records the new buyer, updates the owner, and turns off the previous member login. Status can be Available, Registered, or For Sale.</p>
-      </article>
-    </div>
-    <p style="margin-top:18px"><a class="btn btn-navy" href="{{ url_for('login', role='admin') }}">Open the admin desk</a></p>
-  </div>
-</section>
-
-<section class="plain">
-  <p class="kicker">The plan</p>
-  <h2>Walk it before you ask the desk.</h2>
-  <p class="plain-lead">Same three places from the colony file. Each card opens that page.</p>
-  <div class="shots">
-    <a class="shot-card rise" href="{{ url_for('properties', type='Residential') }}">
+<section class="deck">
+  <header class="deck-head">
+    <p class="kicker">About</p>
+    <h2>One colony.</h2>
+  </header>
+  <div class="deck-row cols-4">
+    <a class="card3d" href="{{ url_for('properties', type='Residential') }}">
       <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="Residential blocks">
-      <span class="glass"><em>Blocks A–E</em><strong>Residential plots</strong></span>
+      <span><b>{{ stats.plots }}</b><strong>Residential plots</strong></span>
     </a>
-    <a class="shot-card rise" href="{{ url_for('properties', type='Commercial') }}">
+    <a class="card3d" href="{{ url_for('properties', type='Commercial') }}">
       <img src="{{ url_for('static', filename='img/shop.jpg') }}" alt="Commercial shops">
-      <span class="glass"><em>Front row</em><strong>Commercial shops</strong></span>
+      <span><b>{{ stats.shops }}</b><strong>Commercial shops</strong></span>
     </a>
-    <a class="shot-card rise" href="{{ url_for('colony_map') }}">
-      <img src="{{ url_for('static', filename='img/park.jpg') }}" alt="Park and shared ground">
-      <span class="glass"><em>Shared ground</em><strong>Mosque and park</strong></span>
+    <a class="card3d" href="{{ url_for('colony_map') }}">
+      <img src="{{ url_for('static', filename='img/park.jpg') }}" alt="Mosque and park">
+      <span><b>2</b><strong>Mosque and park</strong></span>
+    </a>
+    <a class="card3d" href="{{ url_for('properties', status='Available') }}">
+      <img src="{{ url_for('static', filename='img/street.jpg') }}" alt="Open plots">
+      <span><b>{{ stats.available }}</b><strong>Open right now</strong></span>
     </a>
   </div>
 </section>
 
-<section class="band">
-  <div class="plain">
-    <div class="glass" style="border-radius:18px;padding:28px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap">
-      <div>
-        <p class="kicker">Visit</p>
-        <h2>Colony desk, Layyah.</h2>
-        <p class="plain-lead" style="margin-bottom:0">Department of BS Information Technology, Govt. Graduate College Layyah. Office 0606-410123.</p>
-      </div>
-      <a class="btn btn-navy" href="{{ url_for('contact') }}">Contact</a>
-    </div>
+<section class="deck">
+  <header class="deck-head">
+    <p class="kicker">Properties</p>
+    <h2>Pick a list.</h2>
+  </header>
+  <div class="deck-row cols-4">
+    <a class="card3d" href="{{ url_for('properties', status='Available') }}">
+      <img src="{{ url_for('static', filename='img/street.jpg') }}" alt="">
+      <span><strong>Available</strong></span>
+    </a>
+    <a class="card3d" href="{{ url_for('properties', status='Registered') }}">
+      <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="">
+      <span><strong>Registered</strong></span>
+    </a>
+    <a class="card3d" href="{{ url_for('properties', status='For Sale') }}">
+      <img src="{{ url_for('static', filename='img/city1.jpg') }}" alt="">
+      <span><strong>For sale</strong></span>
+    </a>
+    <a class="card3d" href="{{ url_for('properties', status='Installment') }}">
+      <img src="{{ url_for('static', filename='img/hero.jpg') }}" alt="">
+      <span><strong>Installments</strong></span>
+    </a>
   </div>
+</section>
+
+<section class="deck">
+  <header class="deck-head">
+    <p class="kicker">Who uses it</p>
+    <h2>Three doors.</h2>
+  </header>
+  <div class="deck-row cols-3">
+    <a class="card3d tall" href="{{ url_for('colony_map') }}">
+      <img src="{{ url_for('static', filename='img/street.jpg') }}" alt="">
+      <span><strong>Visitor</strong><em>No login</em></span>
+    </a>
+    <a class="card3d tall" href="{{ url_for('login', role='admin') }}">
+      <img src="{{ url_for('static', filename='img/city1.jpg') }}" alt="">
+      <span><strong>Admin</strong><em>One account</em></span>
+    </a>
+    <a class="card3d tall" href="{{ url_for('login', role='member') }}">
+      <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="">
+      <span><strong>Member</strong><em>Own record</em></span>
+    </a>
+  </div>
+</section>
+
+<section class="deck">
+  <header class="deck-head">
+    <p class="kicker">Admin desk</p>
+    <h2>Allot. Pay. Transfer.</h2>
+  </header>
+  <div class="deck-row cols-3">
+    <a class="card3d" href="{{ url_for('login', role='admin') }}">
+      <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="">
+      <span><strong>Allot a buyer</strong></span>
+    </a>
+    <a class="card3d" href="{{ url_for('login', role='admin') }}">
+      <img src="{{ url_for('static', filename='img/shop.jpg') }}" alt="">
+      <span><strong>Full or installments</strong></span>
+    </a>
+    <a class="card3d" href="{{ url_for('login', role='admin') }}">
+      <img src="{{ url_for('static', filename='img/street.jpg') }}" alt="">
+      <span><strong>Transfer</strong></span>
+    </a>
+  </div>
+</section>
+
+<section class="deck visit-deck">
+  <a class="card3d wide" href="{{ url_for('contact') }}">
+    <img src="{{ url_for('static', filename='img/park.jpg') }}" alt="Colony desk">
+    <span><strong>Colony desk, Layyah</strong><em>Govt. Graduate College · 0606-410123</em></span>
+  </a>
 </section>
 {% endblock %}

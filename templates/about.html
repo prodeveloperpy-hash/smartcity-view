@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}About Us | Smart City View{% endblock %}
 {% block content %}
-<section class="page-hero" style="background-image:url('{{ url_for('static', filename='img/street.jpg') }}')">
+<section class="page-hero" style="background-image:url('{{ url_for('static', filename='img/about-hero.jpg') }}')">
   <div class="wrap">
     <p class="eyebrow">About us</p>
     <h1>One colony. One set of records.</h1>
@@ -30,15 +30,15 @@
   </div>
   <div class="cards-3" style="margin-top:28px">
     <a class="photo-card" href="{{ url_for('properties', type='Residential') }}">
-      <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/about-homes.jpg') }}" alt="">
       <span><em>ABOUT US</em><strong>Residential Plots</strong></span>
     </a>
     <a class="photo-card" href="{{ url_for('properties', type='Commercial') }}">
-      <img src="{{ url_for('static', filename='img/shop.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/about-market.jpg') }}" alt="">
       <span><em>ABOUT US</em><strong>Commercial Area</strong></span>
     </a>
     <a class="photo-card" href="{{ url_for('colony_map') }}">
-      <img src="{{ url_for('static', filename='img/park.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/about-garden.jpg') }}" alt="">
       <span><em>SHARED</em><strong>Mosque &amp; Park</strong></span>
     </a>
   </div>

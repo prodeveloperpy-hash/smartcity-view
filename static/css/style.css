@@ -182,7 +182,7 @@ body.home .main-nav a {
 .hero {
   position: relative;
   min-height: 100vh;
-  background: #0b2448 url("../img/city1.jpg") center/cover no-repeat;
+  background: #0b2448;
   color: #fff;
   overflow: hidden;
   perspective: 1400px;
@@ -614,7 +614,7 @@ body.is-portal .rail { display: none; }
 .section-head p { margin: 12px 0 0; }
 
 .statement {
-  background: #1a2330 url("../img/street.jpg") center/cover no-repeat;
+  background: #1a2330;
   color: #fff;
   position: relative;
 }
@@ -829,7 +829,7 @@ body.is-portal .rail { display: none; }
   background: var(--paper);
 }
 .login-visual {
-  background: #071a40 url("../img/hero.jpg") center/cover no-repeat;
+  background: #071a40 url("../img/login.jpg") center/cover no-repeat;
   position: relative;
   color: #fff;
 }

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Properties | Smart City View{% endblock %}
 {% block content %}
-<section class="page-hero" style="background-image:url('{{ url_for('static', filename='img/home.jpg') }}')">
+<section class="page-hero" style="background-image:url('{{ url_for('static', filename='img/properties-hero.jpg') }}')">
   <div class="wrap">
     <p class="eyebrow">Properties</p>
     <h1>{% if property_type %}{{ property_type }}{% else %}Colony inventory{% endif %}</h1>
@@ -29,7 +29,7 @@
         {% for p in properties %}
           <article class="prop-card">
             <div class="shot">
-              <img src="{{ url_for('static', filename='img/shop.jpg' if p.property_type == 'Commercial' else 'img/home.jpg') }}" alt="">
+              <img src="{{ url_for('static', filename='img/units/' ~ p.property_number ~ '.jpg') }}" alt="">
               <span class="pill {{ 'registered' if p.sale_status == 'Registered' else 'for-sale' if p.sale_status == 'For Sale' else '' }}">{{ p.sale_status }}</span>
             </div>
             <div class="body">

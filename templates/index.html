@@ -4,11 +4,11 @@
 {% block content %}
 <section class="hero">
   <div class="slides" aria-hidden="true">
-    <img class="slide on" src="{{ url_for('static', filename='img/city1.jpg') }}" alt="">
-    <img class="slide" src="{{ url_for('static', filename='img/home.jpg') }}" alt="">
-    <img class="slide" src="{{ url_for('static', filename='img/street.jpg') }}" alt="">
-    <img class="slide" src="{{ url_for('static', filename='img/park.jpg') }}" alt="">
-    <img class="slide" src="{{ url_for('static', filename='img/shop.jpg') }}" alt="">
+    <img class="slide on" src="{{ url_for('static', filename='img/slide-1.jpg') }}" alt="">
+    <img class="slide" src="{{ url_for('static', filename='img/slide-2.jpg') }}" alt="">
+    <img class="slide" src="{{ url_for('static', filename='img/slide-3.jpg') }}" alt="">
+    <img class="slide" src="{{ url_for('static', filename='img/slide-4.jpg') }}" alt="">
+    <img class="slide" src="{{ url_for('static', filename='img/slide-5.jpg') }}" alt="">
   </div>
   <div class="hero-shade"></div>
   <a class="flag" href="{{ url_for('properties', status='Available') }}">Plots<br>Open</a>
@@ -27,19 +27,19 @@
   </header>
   <div class="deck-row cols-4">
     <a class="card3d" href="{{ url_for('properties', type='Residential') }}">
-      <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="Residential blocks">
+      <img src="{{ url_for('static', filename='img/about-plots.jpg') }}" alt="Residential blocks">
       <span><b>{{ stats.plots }}</b><strong>Residential plots</strong></span>
     </a>
     <a class="card3d" href="{{ url_for('properties', type='Commercial') }}">
-      <img src="{{ url_for('static', filename='img/shop.jpg') }}" alt="Commercial shops">
+      <img src="{{ url_for('static', filename='img/about-shops.jpg') }}" alt="Commercial shops">
       <span><b>{{ stats.shops }}</b><strong>Commercial shops</strong></span>
     </a>
     <a class="card3d" href="{{ url_for('colony_map') }}">
-      <img src="{{ url_for('static', filename='img/park.jpg') }}" alt="Mosque and park">
+      <img src="{{ url_for('static', filename='img/about-shared.jpg') }}" alt="Mosque and park">
       <span><b>2</b><strong>Mosque and park</strong></span>
     </a>
     <a class="card3d" href="{{ url_for('properties', status='Available') }}">
-      <img src="{{ url_for('static', filename='img/street.jpg') }}" alt="Open plots">
+      <img src="{{ url_for('static', filename='img/about-open.jpg') }}" alt="Open plots">
       <span><b>{{ stats.available }}</b><strong>Open right now</strong></span>
     </a>
   </div>
@@ -52,19 +52,19 @@
   </header>
   <div class="deck-row cols-4">
     <a class="card3d" href="{{ url_for('properties', status='Available') }}">
-      <img src="{{ url_for('static', filename='img/street.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/list-available.jpg') }}" alt="">
       <span><strong>Available</strong></span>
     </a>
     <a class="card3d" href="{{ url_for('properties', status='Registered') }}">
-      <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/list-registered.jpg') }}" alt="">
       <span><strong>Registered</strong></span>
     </a>
     <a class="card3d" href="{{ url_for('properties', status='For Sale') }}">
-      <img src="{{ url_for('static', filename='img/city1.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/list-sale.jpg') }}" alt="">
       <span><strong>For sale</strong></span>
     </a>
     <a class="card3d" href="{{ url_for('properties', status='Installment') }}">
-      <img src="{{ url_for('static', filename='img/hero.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/list-install.jpg') }}" alt="">
       <span><strong>Installments</strong></span>
     </a>
   </div>
@@ -77,15 +77,15 @@
   </header>
   <div class="deck-row cols-3">
     <a class="card3d tall" href="{{ url_for('colony_map') }}">
-      <img src="{{ url_for('static', filename='img/street.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/role-visitor.jpg') }}" alt="">
       <span><strong>Visitor</strong><em>No login</em></span>
     </a>
     <a class="card3d tall" href="{{ url_for('login', role='admin') }}">
-      <img src="{{ url_for('static', filename='img/city1.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/role-admin.jpg') }}" alt="">
       <span><strong>Admin</strong><em>One account</em></span>
     </a>
     <a class="card3d tall" href="{{ url_for('login', role='member') }}">
-      <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/role-member.jpg') }}" alt="">
       <span><strong>Member</strong><em>Own record</em></span>
     </a>
   </div>
@@ -98,15 +98,15 @@
   </header>
   <div class="deck-row cols-3">
     <a class="card3d" href="{{ url_for('login', role='admin') }}">
-      <img src="{{ url_for('static', filename='img/home.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/desk-allot.jpg') }}" alt="">
       <span><strong>Allot a buyer</strong></span>
     </a>
     <a class="card3d" href="{{ url_for('login', role='admin') }}">
-      <img src="{{ url_for('static', filename='img/shop.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/desk-pay.jpg') }}" alt="">
       <span><strong>Full or installments</strong></span>
     </a>
     <a class="card3d" href="{{ url_for('login', role='admin') }}">
-      <img src="{{ url_for('static', filename='img/street.jpg') }}" alt="">
+      <img src="{{ url_for('static', filename='img/desk-transfer.jpg') }}" alt="">
       <span><strong>Transfer</strong></span>
     </a>
   </div>
@@ -114,7 +114,7 @@
 
 <section class="deck visit-deck">
   <a class="card3d wide" href="{{ url_for('contact') }}">
-    <img src="{{ url_for('static', filename='img/park.jpg') }}" alt="Colony desk">
+    <img src="{{ url_for('static', filename='img/visit.jpg') }}" alt="Colony desk">
     <span><strong>Colony desk, Layyah</strong><em>Govt. Graduate College · 0606-410123</em></span>
   </a>
 </section>

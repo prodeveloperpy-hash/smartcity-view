@@ -7,3 +7,4 @@ public/static/video/
 .env
 supabase/
 .vercel
+.env*

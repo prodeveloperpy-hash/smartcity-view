@@ -29,7 +29,7 @@
         {% for p in properties %}
           <article class="prop-card">
             <div class="shot">
-              <img src="{{ url_for('static', filename='img/units/' ~ p.property_number ~ '.jpg') }}" alt="">
+              <img src="{{ url_for('static', filename='img/units/' ~ p.property_number ~ '.jpg') }}" alt="" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/list-available.jpg') }}'">
               <span class="pill {{ 'registered' if p.sale_status == 'Registered' else 'for-sale' if p.sale_status == 'For Sale' else '' }}">{{ p.sale_status }}</span>
             </div>
             <div class="body">

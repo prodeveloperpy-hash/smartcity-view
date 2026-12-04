@@ -449,6 +449,135 @@ def admin_transfer():
     return render_template("admin_transfer.html", properties=owned, form={})
 
 
+def read_property(form, conn, exclude_id=None):
+    number = clean(form.get("property_number"), 20).upper()
+    property_type = form.get("property_type")
+    block = clean(form.get("block"), 40)
+    location = clean(form.get("location"), 80)
+    size = clean(form.get("size"), 40)
+    price = money(form.get("price"))
+    if not re.fullmatch(r"[A-Z0-9]+(-[A-Z0-9]+)*", number or ""):
+        return None, "Use a property number such as A-11 or S-11."
+    if property_type not in ("Residential", "Commercial"):
+        return None, "Choose Residential or Commercial."
+    if not block or not location or not size:
+        return None, "Block, location and size are required."
+    if price is None or price <= 0:
+        return None, "Price must be a number greater than zero."
+    sql = "SELECT id FROM properties WHERE property_number = ?"
+    args = [number]
+    if exclude_id is not None:
+        sql += " AND id != ?"
+        args.append(exclude_id)
+    if conn.execute(sql, args).fetchone():
+        return None, "That property number is already in the inventory."
+    return {
+        "property_number": number,
+        "property_type": property_type,
+        "block": block,
+        "location": location,
+        "size": size,
+        "price": price,
+    }, None
+
+
+@app.route("/admin/property/add", methods=["GET", "POST"])
+@login_required("admin")
+def admin_add_property():
+    if request.method == "POST":
+        conn = connect()
+        record, error = read_property(request.form, conn)
+        if error:
+            conn.close()
+            flash(error)
+            return render_template("admin_property_form.html", form=request.form, mode="add")
+        conn.execute(
+            """
+            INSERT INTO properties
+                (property_number, property_type, block, location, size, price, sale_status)
+            VALUES (?, ?, ?, ?, ?, ?, 'Available')
+            """,
+            (
+                record["property_number"],
+                record["property_type"],
+                record["block"],
+                record["location"],
+                record["size"],
+                record["price"],
+            ),
+        )
+        conn.commit()
+        conn.close()
+        flash(f"{record['property_number']} added. It is Available.")
+        return redirect(url_for("admin_inventory"))
+    return render_template("admin_property_form.html", form={}, mode="add")
+
+
+@app.route("/admin/property/<int:property_id>/edit", methods=["GET", "POST"])
+@login_required("admin")
+def admin_edit_property(property_id):
+    conn = connect()
+    prop = conn.execute(
+        "SELECT * FROM properties WHERE id = ?", (property_id,)
+    ).fetchone()
+    if prop is None:
+        conn.close()
+        flash("That property is not in the inventory.")
+        return redirect(url_for("admin_inventory"))
+    if request.method == "POST":
+        record, error = read_property(request.form, conn, exclude_id=property_id)
+        if error:
+            conn.close()
+            flash(error)
+            return render_template(
+                "admin_property_form.html", form=request.form, mode="edit", property=prop
+            )
+        conn.execute(
+            """
+            UPDATE properties
+            SET property_number = ?, property_type = ?, block = ?, location = ?, size = ?, price = ?
+            WHERE id = ?
+            """,
+            (
+                record["property_number"],
+                record["property_type"],
+                record["block"],
+                record["location"],
+                record["size"],
+                record["price"],
+                property_id,
+            ),
+        )
+        conn.commit()
+        conn.close()
+        flash(f"{record['property_number']} updated.")
+        return redirect(url_for("admin_inventory"))
+    conn.close()
+    return render_template(
+        "admin_property_form.html", form=dict(prop), mode="edit", property=prop
+    )
+
+
+@app.route("/admin/property/<int:property_id>/delete", methods=["POST"])
+@login_required("admin")
+def admin_delete_property(property_id):
+    conn = connect()
+    prop = conn.execute(
+        "SELECT * FROM properties WHERE id = ?", (property_id,)
+    ).fetchone()
+    if prop is None:
+        conn.close()
+        flash("That property is not in the inventory.")
+        return redirect(url_for("admin_inventory"))
+    conn.execute("DELETE FROM payment_plans WHERE property_id = ?", (property_id,))
+    conn.execute("DELETE FROM transfers WHERE property_id = ?", (property_id,))
+    conn.execute("DELETE FROM properties WHERE id = ?", (property_id,))
+    conn.commit()
+    conn.close()
+    flash(f"{prop['property_number']} deleted.")
+    return redirect(url_for("admin_inventory"))
+
+
 @app.route("/admin/status", methods=["GET", "POST"])
 @login_required("admin")
 def admin_status():

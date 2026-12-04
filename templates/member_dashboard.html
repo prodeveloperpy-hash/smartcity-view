@@ -10,7 +10,7 @@
     <p>This page shows only the property linked to your login. <a href="{{ url_for('logout') }}">Sign out</a></p>
     {% if record %}
       <article class="record">
-        <img src="{{ url_for('static', filename='img/units/' ~ record.property_number ~ '.jpg') }}" alt="">
+        <img src="{{ url_for('static', filename='img/units/' ~ record.property_number ~ '.jpg') }}" alt="" onerror="this.onerror=null;this.src='{{ url_for('static', filename='img/list-registered.jpg') }}'">
         <div>
           <p class="kicker">{{ record.sale_status }}</p>
           <h2 style="font-size:42px">{{ record.property_number }}</h2>

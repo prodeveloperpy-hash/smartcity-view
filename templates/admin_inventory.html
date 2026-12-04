@@ -1,8 +1,9 @@
 {% extends "admin_base.html" %}
 {% block title %}Inventory | Smart City View{% endblock %}
 {% block portal %}
-<p class="kicker">Fixed inventory</p>
+<p class="kicker">Inventory</p>
 <h1>Plots and shops</h1>
+<p><a class="btn btn-navy" href="{{ url_for('admin_add_property') }}">Add property</a></p>
 <form class="search" method="get" style="margin:14px 0">
   <input name="q" value="{{ query }}" placeholder="Search number">
   <button class="btn btn-navy" type="submit">Search</button>
@@ -10,7 +11,7 @@
 <div class="table-wrap">
   <table>
     <tr>
-      <th>No.</th><th>Type</th><th>Location</th><th>Size</th><th>Price</th><th>Status</th><th>Owner</th><th>Plan</th><th>Remaining</th>
+      <th>No.</th><th>Type</th><th>Location</th><th>Size</th><th>Price</th><th>Status</th><th>Owner</th><th>Plan</th><th>Remaining</th><th></th>
     </tr>
     {% for p in properties %}
       <tr>
@@ -23,6 +24,12 @@
         <td>{{ p.owner_name or "—" }}</td>
         <td>{{ p.payment_type or "—" }}</td>
         <td>{% if p.remaining_amount is not none %}{{ p.remaining_amount|pkr }}{% else %}—{% endif %}</td>
+        <td class="row-actions">
+          <a class="btn btn-line btn-small" href="{{ url_for('admin_edit_property', property_id=p.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('admin_delete_property', property_id=p.id) }}" onsubmit="return confirm('Delete {{ p.property_number }}?');">
+            <button class="btn btn-line btn-small" type="submit">Delete</button>
+          </form>
+        </td>
       </tr>
     {% endfor %}
   </table>

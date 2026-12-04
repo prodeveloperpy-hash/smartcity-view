@@ -1,0 +1,23 @@
+{% extends "admin_base.html" %}
+{% block title %}{% if mode == 'add' %}Add property{% else %}Edit property{% endif %} | Smart City View{% endblock %}
+{% block portal %}
+<p class="kicker">{% if mode == 'add' %}New property{% else %}Edit {{ form.get('property_number', '') }}{% endif %}</p>
+<h1>{% if mode == 'add' %}Add a plot or shop{% else %}Update property{% endif %}</h1>
+<p>{% if mode == 'add' %}A new property starts as Available, with no owner.{% else %}Number, size, location and price can change here. Sale status stays on the Sale status page.{% endif %}</p>
+<form class="panel form-grid" method="post" style="margin-top:16px">
+  <label>Property number<input name="property_number" value="{{ form.get('property_number', '') }}" placeholder="A-11" required></label>
+  <label>Type
+    <select name="property_type">
+      <option value="Residential" {% if form.get('property_type', 'Residential') == 'Residential' %}selected{% endif %}>Residential</option>
+      <option value="Commercial" {% if form.get('property_type') == 'Commercial' %}selected{% endif %}>Commercial</option>
+    </select>
+  </label>
+  <label>Block<input name="block" value="{{ form.get('block', '') }}" required></label>
+  <label>Location<input name="location" value="{{ form.get('location', '') }}" required></label>
+  <label>Size<input name="size" value="{{ form.get('size', '') }}" placeholder="5 Marla" required></label>
+  <label>Price<input name="price" type="number" min="1" value="{{ form.get('price', '') }}" required></label>
+  <div class="full">
+    <button class="btn btn-navy" type="submit">{% if mode == 'add' %}Add property{% else %}Save changes{% endif %}</button>
+  </div>
+</form>
+{% endblock %}

@@ -137,11 +137,12 @@ def read_payment(form, price):
 def create_member(conn, buyer):
     if username_taken(conn, buyer["username"]):
         return None, "That username is already in use."
-    cur = conn.execute(
+    row = conn.execute(
         """
         INSERT INTO members
             (name, father_name, cnic, phone, email, username, password_hash, account_status)
         VALUES (?, ?, ?, ?, ?, ?, ?, 'active')
+        RETURNING id
         """,
         (
             buyer["name"],
@@ -152,8 +153,8 @@ def create_member(conn, buyer):
             buyer["username"],
             generate_password_hash(buyer["password"]),
         ),
-    )
-    return cur.lastrowid, None
+    ).fetchone()
+    return row["id"], None
 
 
 @app.route("/")
@@ -433,7 +434,7 @@ def admin_transfer():
             """
             INSERT INTO transfers
                 (property_id, previous_owner_id, new_owner_id, transfer_date, notes, transfer_status)
-            VALUES (?, ?, ?, date('now'), ?, 'Completed')
+            VALUES (?, ?, ?, CURRENT_DATE, ?, 'Completed')
             """,
             (prop["id"], previous_id, member_id, clean(request.form.get("notes"), 240)),
         )

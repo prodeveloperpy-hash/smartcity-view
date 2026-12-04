@@ -4,4 +4,6 @@ __pycache__/
 *.db
 public/static/video/
 .vercel/
+.env
+supabase/
 .vercel

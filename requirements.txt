@@ -6,3 +6,6 @@ itsdangerous==2.2.0
 Jinja2==3.1.6
 MarkupSafe==3.0.4
 Werkzeug==3.1.9
+asn1crypto==1.5.1
+pg8000==1.31.5
+scramp==1.4.5
